@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Family Pocket · Preview</title>
+<style>body{margin:0;background:#e6eef3;font:15px system-ui;color:#12354b}main{max-width:410px;margin:auto;background:#f6f9fb;--header-height:46px;box-shadow:0 0 40px #12354b15}header{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}small{color:#497380}</style>
+<main><header><strong>Family Pocket</strong><small>Sample data</small></header><family-pocket-card></family-pocket-card></main>
+<script>
+customElements.define("ha-icon",class extends HTMLElement{set icon(i){this.textContent=({"mdi:home-outline":"⌂","mdi:calendar-month-outline":"▦","mdi:silverware-fork-knife":"♨","mdi:emoticon-happy-outline":"☺"})[i]||"☀"}})
+</script><script src="../family-pocket-card.js"></script><script>
+const demo=document.querySelector("family-pocket-card"), dateAt=h=>new Date(Date.now()+h*3600000).toISOString()
+demo.setConfig({settings:{weather:"weather.demo",dinner:"sensor.dinner",joke:"sensor.joke",agenda:{sources:{shared:{entity:"calendar.family",name:"Family"}},default_sources:["shared"]}}})
+demo.hass={config:{time_zone:Intl.DateTimeFormat().resolvedOptions().timeZone},themes:{darkMode:false},user:{name:"Alex",id:"demo"},states:{"weather.demo":{state:"sunny",attributes:{temperature:58,temperature_unit:"°F",humidity:62}},"sensor.dinner":{state:"Roast chicken, crispy potatoes and green beans"},"sensor.joke":{state:"Why did the calendar get a promotion? It had a lot of dates lined up."}},connection:{subscribeMessage(cb){cb({forecast:[0,1,2,3].map(i=>({datetime:dateAt(i*24),condition:"sunny",temperature:61+i,templow:43+i}))});return ()=>{}}},callWS:async()=>({response:{"calendar.family":{events:["Library pickup","Soccer practice","Family walk","Music lesson","Grocery pickup","Movie night"].map((summary,i)=>({summary,start:dateAt(i*6+1),end:dateAt(i*6+2)}))}}})}
+</script></html>
+
